@@ -1633,7 +1633,21 @@ async function copyCode(){
 }
 
 /* ÉVÉNEMENTS */
+  
+async function enableNotifications(){
+  if(!("Notification" in window)){
+    alert("Les notifications ne sont pas prises en charge.");
+    return;
+  }
 
+  const permission=await Notification.requestPermission();
+
+  if(permission==="granted"){
+    alert("Les notifications sont autorisées !");
+  }else{
+    alert("Les notifications n'ont pas été autorisées.");
+  }
+}
 function connectEvents(){
 
   function listen(id,event,callback){
@@ -1725,6 +1739,7 @@ listen("hangupCallBtn","click",()=>runButton($("hangupCallBtn"),()=>endCall(true
   listen("accountNavBtn","click",()=>{
     showAppPage("accountPage");
   });
+  listen("enableNotificationsBtn","click",enableNotifications);
 }
 /* DÉMARRAGE */
 
