@@ -783,6 +783,7 @@ async function startCall(video){
       sdp:peerConnection.localDescription,
       video:video
     });
+    console.log("Envoi de la notification...");
 const {error:notifyError}=await db.functions.invoke(
   "send-call-notification",
   {
