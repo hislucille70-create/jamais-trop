@@ -1,0 +1,10 @@
+{
+  "name": "Jamais trop.",
+  "short_name": "Jamais trop",
+  "description": "Un petit jardin pour garder nos souvenirs.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ed",
+  "theme_color": "#89977a"
+}
