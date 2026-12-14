@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jamais trop.</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+.bottom-nav{
+  display:flex !important;
+  position:fixed !important;
+  bottom:0 !important;
+  left:0 !important;
+  right:0 !important;
+  z-index:99999 !important;
+  background:#fffefa !important;
+  padding:12px !important;
+}
+
+.bottom-nav button{
+  display:block !important;
+  background:#71816a !important;
+  color:white !important;
+  border-radius:12px !important;
+  padding:12px 5px !important;
+}
+<style>
+  .bottom-nav{
+  display:flex !important;
+  position:fixed !important;
+  bottom:0 !important;
+  left:0 !important;
+  right:0 !important;
+  width:100% !important;
+  z-index:99999 !important;
+  background:#fffefa !important;
+  padding:12px !important;
+  justify-content:space-around !important;
+  align-items:center !important;
+}
+
+.bottom-nav button{
+  display:block !important;
+  flex:1 !important;
+  margin:0 3px !important;
+  padding:10px 4px !important;
+  background:#e5e9df !important;
+  color:#344332 !important;
+  border-radius:12px !important;
+  font-size:12px !important;
+}
+.app-page{
+  padding-bottom:10px;
+}
+
+
+#appPanel{
+  padding-bottom:80px;
+}
+:root{
+  --cream:#f7f5ee;
+  --green:#71816a;
+  --dark:#344332;
+  --light:#e5e9df;
+  --brown:#806b55;
+  --white:#fffefa;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--dark);
+  font-family:Arial,sans-serif;
+}
+header{text-align:center;padding:28px 15px 15px}
+h1{
+  font-family:Georgia,serif;
+  font-size:36px;
+  font-weight:normal;
+  margin:0;
+}
+.subtitle{color:var(--brown);font-size:13px;margin-top:8px}
+main{max-width:540px;margin:auto;padding:15px}
+.panel{
+  background:var(--white);
+  border-radius:20px;
+  padding:22px;
+  margin:15px 0;
+  box-shadow:0 3px 15px #3443320b;
+}
+h2{
+  font-family:Georgia,serif;
+  font-weight:normal;
+  font-size:23px;
+  margin:0 0 15px;
+}
+input,textarea,select{
+  display:block;
+  width:100%;
+  border:1px solid #d9ded3;
+  background:#fff;
+  border-radius:11px;
+  padding:13px;
+  margin:10px 0;
+  font:inherit;
+  color:var(--dark);
+}
+textarea{min-height:90px;resize:vertical}
+button{
+  border:0;
+  border-radius:30px;
+  padding:13px 18px;
+  background:var(--green);
+  color:white;
+  font-size:14px;
+  cursor:pointer;
+  margin:5px 3px;
+}
+button.secondary{background:var(--light);color:var(--dark)}
+button:disabled{opacity:.5}
+.hidden{display:none!important}
+.message{
+  background:var(--light);
+  padding:12px;
+  border-radius:10px;
+  margin-top:12px;
+  font-size:13px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.small{font-size:12px;color:var(--brown)}
+.tree-area{text-align:center;padding:5px 0}
+.tree-area svg{width:100%;max-width:330px;height:280px;overflow:visible}
+.season-label{
+  display:inline-block;
+  padding:7px 13px;
+  border-radius:30px;
+  background:#eef0e8;
+  color:#65745e;
+  font-size:12px;
+  margin:0 0 8px;
+}
+.progress{
+  height:6px;
+  background:#e7e9e1;
+  border-radius:10px;
+  overflow:hidden;
+  margin:12px 0 5px;
+}
+.progress div{
+  height:100%;
+  background:var(--green);
+  width:0%;
+  transition:width .5s;
+}
+.memory{padding:15px 0;border-bottom:1px solid #e8e9e2}
+.memory:last-child{border:0}
+.memory img{
+  width:100%;
+  border-radius:12px;
+  margin-top:10px;
+  cursor:pointer;
+}
+.memory h3,.member-profile h3{
+  font-family:Georgia,serif;
+  font-weight:normal;
+  margin:5px 0;
+}
+.profile-picture{
+  width:105px;
+  height:105px;
+  border-radius:50%;
+  background:var(--light);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  margin:10px auto 20px;
+  font-size:35px;
+}
+.profile-picture img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.member-profile{
+  padding:12px 0;
+  border-bottom:1px solid #e8e9e2;
+}
+.member-profile:last-child{border:0}
+.member-avatar{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  object-fit:cover;
+  vertical-align:middle;
+  margin-right:10px;
+}
+#status{white-space:pre-wrap;overflow-wrap:anywhere}
+.app-page{
+  padding-bottom:10px;
+}
+
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  background:var(--white);
+  border-top:1px solid #e5e9df;
+  padding:8px 3px;
+  z-index:1000;
+  box-shadow:0 -3px 15px #3443320b;
+}
+
+.bottom-nav button{
+  background:var(--light);
+  color:var(--dark);
+  font-size:12px;
+  padding:10px 8px;
+  margin:0 2px;
+  border-radius:15px;
+  flex:1;
+}
+
+#appPanel{
+  padding-bottom:80px;
+}
+
+</style>
+</head>
+<body>
+<header>
+  <h1>Jamais trop.</h1>
+  <div class="subtitle">Un petit monde que l'on construit à deux.</div>
+</header>
+
+<main>
+
+<section id="authPanel" class="panel">
+  <h2>Bienvenue dans votre monde.</h2>
+  <p class="small">Connectez-vous pour retrouver votre espace.</p>
+  <input id="email" type="email" placeholder="Adresse e-mail" autocomplete="email">
+  <input id="password" type="password" placeholder="Mot de passe" autocomplete="current-password">
+  <button id="loginBtn">Se connecter</button>
+  <button id="signupBtn" class="secondary">Créer un compte</button>
+  <div id="authMessage" class="message hidden"></div>
+</section>
+
+<section id="spacePanel" class="panel hidden">
+  <h2>Votre petit monde</h2>
+  <p>Créez votre espace à deux ou rejoignez celui qui existe déjà.</p>
+  <button id="createBtn">Créer notre espace</button>
+  <hr style="border:0;border-top:1px solid #e5e9df;margin:20px 0">
+  <input id="inviteInput" placeholder="Code d'invitation">
+  <button id="joinBtn">Rejoindre un espace</button>
+  <div id="spaceMessage" class="message hidden"></div>
+</section>
+
+<section id="appPanel" class="hidden">
+
+  <div class="panel">
+    <h2>Mes jardins</h2>
+    <p class="small">Choisis le petit monde que tu souhaites retrouver.</p>
+    <select id="spaceSelect"></select>
+    <button id="joinAnotherSpaceBtn" class="secondary">
+  + Rejoindre un jardin
+</button>
+
+<div id="joinAnotherSpacePanel" class="hidden">
+  <input
+    id="anotherSpaceCode"
+    type="text"
+    placeholder="Code d'invitation"
+  >
+  <button id="confirmJoinAnotherSpaceBtn">
+    Rejoindre
+  </button>
+</div>
+    <button id="newSpaceBtn" class="secondary">+ Créer un autre jardin</button>
+    <button id="leaveSpaceBtn" class="secondary">Quitter ce jardin</button>
+  </div>
+  <div id="messagesPage" class="app-page">
+  <div class="panel" id="chatPanel">
+    <h2>💬 Notre messagerie</h2>
+    <p class="small">Les petits mots de notre jardin.</p>
+
+    <div id="chatMessages">
+      <p class="small">Aucun message pour le moment...</p>
+    </div>
+
+    <div class="chat-input-area">
+      <input
+        id="chatInput"
+        type="text"
+        placeholder="Écris un petit message..."
+      >
+      <button id="sendMessageBtn">Envoyer</button>
+    </div>
+
+    <div id="chatStatus" class="message hidden"></div>
+  <div class="call-panel">
+  <h3>🌿 Se retrouver en direct</h3>
+  <p class="small">Envie de se parler ?</p>
+
+  <button id="audioCallBtn" class="secondary">
+    📞 Appel audio
+  </button>
+
+  <button id="videoCallBtn" class="secondary">
+    📹 Appel vidéo
+  </button>
+
+  <div id="incomingCall" class="hidden">
+    <p id="incomingCallText"></p>
+    <button id="answerCallBtn">Décrocher</button>
+    <button id="rejectCallBtn" class="secondary">Refuser</button>
+  </div>
+
+  <div id="activeCall" class="hidden">
+    <p id="callStatus">Appel en cours...</p>
+    <video id="remoteVideo" autoplay playsinline></video>
+    <video id="localVideo" autoplay muted playsinline></video>
+    <button id="muteCallBtn" class="secondary">Couper le micro</button>
+    <button id="cameraCallBtn" class="secondary">Désactiver la caméra</button>
+    <button id="hangupCallBtn">🔴 Raccrocher</button>
+  </div>
+</div>
+  </div>
+  </div>
+  <div class="panel">
+ <div id="accountPage" class="app-page">
+    <h2>Mon profil</h2>
+    <div class="profile-picture">
+      <img id="myAvatar" class="hidden" alt="Ma photo de profil">
+      <div id="avatarPlaceholder">🌿</div>
+    </div>
+    <label for="profilePhoto">Photo de profil</label>
+    <input id="profilePhoto" type="file" accept="image/*">
+    <label for="profileName">Mon prénom ou pseudonyme</label>
+    <input id="profileName" placeholder="Comment veux-tu être appelée ?">
+    <label for="profileBio">Quelques mots sur moi</label>
+    <textarea id="profileBio" placeholder="Une petite présentation..."></textarea>
+    <button id="saveProfileBtn">Enregistrer mon profil</button>
+    <div id="profileMessage" class="message hidden"></div>
+  </div>
+</div>
+  <div class="panel">
+    <div id="membersPage" class="app-page">
+    <h2>Dans ce jardin</h2>
+    <div id="membersProfiles">
+      <p class="small">Chargement des profils...</p>
+    </div>
+  </div>
+  </div>
+  <div class="panel">
+    <div id="homePage" class="app-page">
+    <h2>Notre arbre</h2>
+    <div class="tree-area">
+      <div id="seasonLabel" class="season-label">🌱 Printemps</div>
+      <svg viewBox="0 0 300 270" role="img" aria-label="Notre arbre">
+        <defs>
+          <linearGradient id="trunkColor" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#806b55"/>
+            <stop offset=".5" stop-color="#a18a6d"/>
+            <stop offset="1" stop-color="#806b55"/>
+          </linearGradient>
+        </defs>
+        <g id="treeGrowth">
+          <path d="M150 245 C145 210 151 184 147 155 C143 125 153 94 150 62"
+            fill="none" stroke="url(#trunkColor)" stroke-width="7" stroke-linecap="round"/>
+          <g fill="none" stroke="#806b55" stroke-width="3.2" stroke-linecap="round">
+            <path d="M148 190 C125 170 107 149 88 125"/>
+            <path d="M150 168 C174 148 191 125 208 99"/>
+            <path d="M148 143 C130 125 119 105 113 82"/>
+            <path d="M151 125 C168 106 178 85 183 63"/>
+            <path d="M150 94 C137 76 132 58 133 43"/>
+            <path d="M149 180 C132 164 117 158 103 154"/>
+            <path d="M168 151 C186 140 201 138 218 139"/>
+            <path d="M119 110 C101 101 91 89 84 73"/>
+            <path d="M179 90 C195 77 207 65 212 49"/>
+          </g>
+          <g fill="none" stroke="#967e62" stroke-width="1.8" stroke-linecap="round">
+            <path d="M88 125 L73 110 M88 125 L90 105"/>
+            <path d="M208 99 L225 82 M208 99 L210 77"/>
+            <path d="M113 82 L98 67 M113 82 L118 61"/>
+            <path d="M183 63 L174 44 M183 63 L199 43"/>
+            <path d="M133 43 L121 29 M133 43 L142 24"/>
+            <path d="M103 154 L84 145 M103 154 L99 170"/>
+            <path d="M218 139 L235 127 M218 139 L237 150"/>
+          </g>
+          <g id="leaves"></g>
+          <g id="seasonDecor"></g>
+        </g>
+        <path d="M85 246 Q150 239 215 246" stroke="#c6bba8" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" id="treeText">Chaque souvenir fait grandir votre arbre.</p>
+    <p class="small" id="seasonDescription"></p>
+  </div>
+
+  <div class="panel">
+    <h2>Ajouter un souvenir</h2>
+    <input id="memoryTitle" placeholder="Donnez un titre à ce souvenir">
+    <input id="memoryDate" type="date">
+    <select id="memoryType">
+      <option value="souvenir">Souvenir</option>
+      <option value="photo">Photo</option>
+      <option value="message">Petit mot</option>
+      <option value="projet">Projet</option>
+      <option value="moment">Moment important</option>
+    </select>
+    <textarea id="memoryContent" placeholder="Racontez ce moment..."></textarea>
+    <input id="memoryPhoto" type="file" accept="image/*">
+    <button id="saveBtn">Planter ce souvenir</button>
+    <div id="saveMessage" class="message hidden"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Notre histoire</h2>
+    <div id="memoryList"><p class="small">Chargement des souvenirs...</p></div>
+  </div>
+</div>
+  <div class="panel">
+    <h2>Inviter l'autre personne</h2>
+    <p class="small">Partagez ce code pour rejoindre votre espace.</p>
+    <p id="inviteCode" style="font-size:22px;letter-spacing:3px"></p>
+    <button id="copyBtn" class="secondary">Copier le code</button>
+    <button id="logoutBtn" class="secondary">Se déconnecter</button>
+  </div>
+<nav class="bottom-nav">
+  <button id="homeNavBtn">🏡 Accueil</button>
+  <button id="messagesNavBtn">💬 Messages</button>
+  <button id="membersNavBtn">🌿 Membres</button>
+  <button id="accountNavBtn">👤 Compte</button>
+</nav>
+  </section>
+
+<div id="status" class="message hidden"></div>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+const SUPABASE_URL="https://uakqcwkjbgilptrhoagy.supabase.co";
+const SUPABASE_KEY="sb_publishable_0AcGpRq4bDfZqbrpfX_cIg_5WNRO46N";
+const BUCKET="jamais-trop-photos";
+const AVATAR_BUCKET="jamais-trop-avatars";
+
+const $=id=>document.getElementById(id);
+
+let db=null;
+let currentUser=null;
+let currentSpace=null;
+let memories=[];
+// APPELS AUDIO ET VIDEO
+let peerConnection=null;
+let localStream=null;
+let currentCallId=null;
+let callRecipient=null;
+let callSubscription=null;
+let pendingCandidates=[];
+let pendingOffer=null;
+let isCallActive=false;
+function createPeerConnection(){
+
+  const pc=new RTCPeerConnection({
+    iceServers:[
+      {urls:"stun:stun.l.google.com:19302"}
+    ]
+  });
+
+  pc.ontrack=(event)=>{
+    $("remoteVideo").srcObject=event.streams[0];
+  };
+
+  pc.onicecandidate=async(event)=>{
+    if(!event.candidate || !currentCallId || !callRecipient)return;
+
+    const {error}=await db
+      .from("jamais_trop_call_signals")
+      .insert({
+        space_id:currentSpace,
+        call_id:currentCallId,
+        sender_id:currentUser.id,
+        recipient_id:callRecipient,
+        signal_type:"ice",
+        payload:event.candidate.toJSON()
+      });
+
+    if(error)console.error("Erreur ICE :",error);
+  };
+
+  pc.onconnectionstatechange=()=>{
+    console.log("État de l'appel :",pc.connectionState);
+  };
+
+  return pc;
+}  
+
+async function getCallMedia(video){
+
+  const stream=await navigator.mediaDevices.getUserMedia({
+    audio:true,
+    video:video
+  });
+
+  $("localVideo").srcObject=stream;
+  $("localVideo").classList.toggle("hidden",!video);
+  $("remoteVideo").classList.toggle("hidden",!video);
+
+  return stream;
+}
+
+async function sendCallSignal(type,payload=null){
+
+  const {error}=await db
+    .from("jamais_trop_call_signals")
+    .insert({
+      space_id:currentSpace,
+      call_id:currentCallId,
+      sender_id:currentUser.id,
+      recipient_id:callRecipient,
+      signal_type:type,
+      payload:payload
+    });
+
+  if(error)throw error;
+}
+
+async function listenForCalls(){
+
+  if(callSubscription){
+    await db.removeChannel(callSubscription);
+  }
+
+  callSubscription=db
+    .channel("calls-"+currentSpace)
+    .on(
+      "postgres_changes",
+      {
+        event:"INSERT",
+        schema:"public",
+        table:"jamais_trop_call_signals",
+        filter:"recipient_id=eq."+currentUser.id
+      },
+      handleCallSignal
+    )
+    .subscribe();
+}
+async function handleCallSignal(event){
+
+  const signal=event.new;
+
+  if(signal.space_id!==currentSpace)return;
+
+  if(signal.signal_type==="offer"){
+
+    if(isCallActive)return;
+
+    currentCallId=signal.call_id;
+    callRecipient=signal.sender_id;
+    pendingOffer=signal.payload;
+
+    $("incomingCallText").textContent=
+      "Un membre de ton jardin t'appelle !";
+
+    $("incomingCall").classList.remove("hidden");
+    return;
+  }
+
+  if(signal.call_id!==currentCallId)return;
+
+  if(signal.signal_type==="answer"){
+
+    if(!peerConnection)return;
+
+    await peerConnection.setRemoteDescription(
+      new RTCSessionDescription(signal.payload.sdp)
+    );
+
+    for(const candidate of pendingCandidates){
+      await peerConnection.addIceCandidate(
+        new RTCIceCandidate(candidate)
+      );
+    }
+
+    pendingCandidates=[];
+
+    $("callStatus").textContent="Appel connecté !";
+  }
+
+  if(signal.signal_type==="ice"){
+
+    if(peerConnection && peerConnection.remoteDescription){
+
+      await peerConnection.addIceCandidate(
+        new RTCIceCandidate(signal.payload)
+      );
+
+    }else{
+
+      pendingCandidates.push(signal.payload);
+
+    }
+  }
+
+  if(signal.signal_type==="hangup"){
+    await endCall(false);
+  }
+
+}
+  async function acceptCall(){
+
+  if(!pendingOffer)return;
+
+  try{
+
+    isCallActive=true;
+
+    const video=!!pendingOffer.video;
+
+    localStream=await getCallMedia(video);
+    peerConnection=createPeerConnection();
+
+    localStream.getTracks().forEach(track=>{
+      peerConnection.addTrack(track,localStream);
+    });
+
+    await peerConnection.setRemoteDescription(
+      new RTCSessionDescription(pendingOffer.sdp)
+    );
+
+    for(const candidate of pendingCandidates){
+      await peerConnection.addIceCandidate(
+        new RTCIceCandidate(candidate)
+      );
+    }
+
+    pendingCandidates=[];
+
+    const answer=await peerConnection.createAnswer();
+
+    await peerConnection.setLocalDescription(answer);
+
+    $("incomingCall").classList.add("hidden");
+    $("activeCall").classList.remove("hidden");
+
+    $("callStatus").textContent="Appel connecté !";
+
+    await sendCallSignal("answer",{
+      sdp:peerConnection.localDescription
+    });
+
+  }catch(error){
+
+    console.error(error);
+    await endCall(false);
+    throw error;
+
+  }
+}
+async function endCall(notify=true){
+
+  if(notify && currentCallId && callRecipient){
+    try{
+      await sendCallSignal("hangup");
+    }catch(error){
+      console.error(error);
+    }
+  }
+
+  if(peerConnection){
+    peerConnection.close();
+  }
+
+  if(localStream){
+    localStream.getTracks().forEach(track=>track.stop());
+  }
+
+  $("localVideo").srcObject=null;
+  $("remoteVideo").srcObject=null;
+
+  peerConnection=null;
+  localStream=null;
+  currentCallId=null;
+  callRecipient=null;
+  pendingCandidates=[];
+  pendingOffer=null;
+  isCallActive=false;
+
+  $("incomingCall").classList.add("hidden");
+  $("activeCall").classList.add("hidden");
+}
+function toggleMute(){
+
+  if(!localStream)return;
+
+  const audioTracks=localStream.getAudioTracks();
+
+  audioTracks.forEach(track=>{
+    track.enabled=!track.enabled;
+  });
+
+  $("muteCallBtn").textContent=
+    audioTracks[0]?.enabled
+      ?"Couper le micro"
+      :"Activer le micro";
+}
+
+function toggleCamera(){
+
+  if(!localStream)return;
+
+  const videoTracks=localStream.getVideoTracks();
+
+  videoTracks.forEach(track=>{
+    track.enabled=!track.enabled;
+  });
+
+  $("cameraCallBtn").textContent=
+    videoTracks[0]?.enabled
+      ?"Désactiver la caméra"
+      :"Activer la caméra";
+}
+async function startCall(video){
+
+  if(isCallActive){
+    showMessage("chatStatus","Un appel est déjà en cours.");
+    return;
+  }
+
+  const {data:members,error}=await db
+    .from("jamais_trop_members")
+    .select("user_id")
+    .eq("space_id",currentSpace);
+
+  if(error)throw error;
+
+  const otherMember=members.find(
+    member=>member.user_id!==currentUser.id
+  );
+
+  if(!otherMember){
+    showMessage("chatStatus","Il n'y a personne à appeler dans ce jardin.");
+    return;
+  }
+
+  callRecipient=otherMember.user_id;
+  currentCallId=crypto.randomUUID();
+  isCallActive=true;
+
+  try{
+    localStream=await getCallMedia(video);
+    peerConnection=createPeerConnection();
+
+    localStream.getTracks().forEach(track=>{
+      peerConnection.addTrack(track,localStream);
+    });
+
+    $("activeCall").classList.remove("hidden");
+    $("incomingCall").classList.add("hidden");
+
+    $("callStatus").textContent=video
+      ?"Appel vidéo en cours de connexion..."
+      :"Appel audio en cours de connexion...";
+
+    const offer=await peerConnection.createOffer();
+    await peerConnection.setLocalDescription(offer);
+
+    await sendCallSignal("offer",{
+      sdp:peerConnection.localDescription,
+      video:video
+    });
+
+  }catch(error){
+    console.error(error);
+    await endCall(false);
+    throw error;
+  }
+}
+    
+function showMessage(id,message){
+  $(id).textContent=message;
+  $(id).classList.remove("hidden");
+}
+
+function hideMessage(id){
+  $(id).classList.add("hidden");
+}
+
+function showScreen(screen){
+  $("authPanel").classList.toggle("hidden",screen!=="auth");
+  $("spacePanel").classList.toggle("hidden",screen!=="space");
+  $("appPanel").classList.toggle("hidden",screen!=="app");
+}
+function showAppPage(pageId){
+  ["homePage","messagesPage","membersPage","accountPage"].forEach(id=>{
+    const page=$(id);
+    if(page){
+      page.classList.toggle("hidden",id!==pageId);
+    }
+  });
+}
+
+function errorText(error){
+  return error?.message||String(error);
+}
+
+async function runButton(button,action){
+  button.disabled=true;
+  hideMessage("status");
+  try{
+    await action();
+  }catch(error){
+    console.error(error);
+    showMessage("status","Erreur : "+errorText(error));
+  }finally{
+    button.disabled=false;
+  }
+}
+
+/* CONNEXION */
+async function login(){
+  hideMessage("authMessage");
+
+  const email=$("email").value.trim();
+  const password=$("password").value;
+
+  if(!email||!password){
+    showMessage("authMessage","Entre ton adresse e-mail et ton mot de passe.");
+    return;
+  }
+
+  showMessage("authMessage","Connexion en cours...");
+
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+
+  if(error)throw error;
+
+  currentUser=data.user;
+  await refreshApp();
+}
+
+async function signup(){
+  hideMessage("authMessage");
+
+  const email=$("email").value.trim();
+  const password=$("password").value;
+
+  if(!email||!password){
+    showMessage("authMessage","Entre ton adresse e-mail et ton mot de passe.");
+    return;
+  }
+
+  if(password.length<6){
+    showMessage("authMessage","Le mot de passe doit contenir au moins 6 caractères.");
+    return;
+  }
+
+  showMessage("authMessage","Création du compte...");
+
+  const {data,error}=await db.auth.signUp({email,password});
+
+  if(error)throw error;
+
+  if(!data.session){
+    showMessage("authMessage","Compte créé ! Confirme ton adresse e-mail si la confirmation est activée, puis connecte-toi.");
+    return;
+  }
+
+  currentUser=data.user;
+  await refreshApp();
+}
+
+/* CHARGEMENT DES JARDINS */
+async function refreshApp(){
+  const {data:userData,error:userError}=await db.auth.getUser();
+
+  if(userError)throw userError;
+
+  currentUser=userData.user;
+
+  if(!currentUser){
+    currentSpace=null;
+    showScreen("auth");
+    return;
+  }
+
+  const {data:members,error}=await db
+    .from("jamais_trop_members")
+    .select("space_id")
+    .eq("user_id",currentUser.id);
+
+  if(error)throw error;
+
+  const ids=[...new Set(
+    (members||[]).map(member=>member.space_id).filter(Boolean)
+  )];
+
+  if(ids.length===0){
+    currentSpace=null;
+    showScreen("space");
+    return;
+  }
+
+  const {data:spaces,error:spacesError}=await db
+    .from("jamais_trop_spaces")
+    .select("id,invite_code")
+    .in("id",ids);
+
+  if(spacesError)throw spacesError;
+
+  if(!spaces||spaces.length===0){
+    currentSpace=null;
+    showScreen("space");
+    return;
+  }
+
+  const savedId=localStorage.getItem("jamais-trop-active-space");
+
+  currentSpace=spaces.find(space=>space.id===savedId)?.id||spaces[0].id;
+
+  const select=$("spaceSelect");
+  select.innerHTML="";
+
+  spaces.forEach((space,index)=>{
+    const option=document.createElement("option");
+    option.value=space.id;
+    option.textContent="Jardin "+(index+1);
+    option.selected=space.id===currentSpace;
+    select.appendChild(option);
+  });
+
+  localStorage.setItem("jamais-trop-active-space",currentSpace);
+
+  showScreen("app");
+showAppPage("homePage");
+await loadApp();
+}
+
+async function changeSpace(){
+  const selected=$("spaceSelect").value;
+
+  if(!selected||selected===currentSpace)return;
+
+  currentSpace=selected;
+  localStorage.setItem("jamais-trop-active-space",currentSpace);
+
+  await loadApp();
+}
+
+async function createSpace(){
+  hideMessage("spaceMessage");
+
+  const {error}=await db.rpc("create_jamais_trop_space");
+
+  if(error)throw error;
+
+  await refreshApp();
+}
+
+async function joinSpace(){
+  hideMessage("spaceMessage");
+
+  const code=$("inviteInput").value.trim();
+
+  if(!code){
+    showMessage("spaceMessage","Entre le code d'invitation.");
+    return;
+  }
+
+  const {error}=await db.rpc("join_jamais_trop_space",{code});
+
+  if(error)throw error;
+
+  $("inviteInput").value="";
+  await refreshApp();
+}
+
+async function joinAnotherSpace(){
+  const code=$("anotherSpaceCode").value.trim();
+
+  if(!code){
+    showMessage("status","Entre le code d'invitation.");
+    return;
+  }
+
+  const {error}=await db.rpc("join_jamais_trop_space",{code});
+
+  if(error)throw error;
+
+  $("anotherSpaceCode").value="";
+  $("joinAnotherSpacePanel").classList.add("hidden");
+
+  await refreshApp();
+
+  showMessage("status","Tu as rejoint le nouveau jardin !");
+}
+
+  
+async function leaveSpace(){
+  if(!currentSpace||!currentUser)return;
+
+  const confirmed=confirm(
+    "Veux-tu vraiment quitter ce jardin ? Tes souvenirs resteront visibles pour les autres membres."
+  );
+
+  if(!confirmed)return;
+
+  const {error}=await db
+    .from("jamais_trop_members")
+    .delete()
+    .eq("user_id",currentUser.id)
+    .eq("space_id",currentSpace);
+
+  if(error)throw error;
+
+  localStorage.removeItem("jamais-trop-active-space");
+  currentSpace=null;
+
+  await refreshApp();
+}
+
+/* PROFILS */
+
+async function loadProfile(){
+  const {data,error}=await db
+    .from("jamais_trop_profiles")
+    .select("display_name,avatar_url,bio")
+    .eq("user_id",currentUser.id)
+    .maybeSingle();
+
+  if(error)throw error;
+
+  $("profileName").value=data?.display_name||"";
+  $("profileBio").value=data?.bio||"";
+
+  if(data?.avatar_url){
+    const {data:imageData,error:imageError}=await db.storage
+      .from(AVATAR_BUCKET)
+      .createSignedUrl(data.avatar_url,3600);
+
+    if(imageError)throw imageError;
+
+    $("myAvatar").src=imageData.signedUrl;
+    $("myAvatar").classList.remove("hidden");
+    $("avatarPlaceholder").classList.add("hidden");
+  }else{
+    $("myAvatar").classList.add("hidden");
+    $("avatarPlaceholder").classList.remove("hidden");
+  }
+}
+
+async function loadMembersProfiles(){
+  const container=$("membersProfiles");
+  container.innerHTML="";
+
+  const {data:members,error}=await db
+    .from("jamais_trop_members")
+    .select("user_id")
+    .eq("space_id",currentSpace);
+
+  if(error)throw error;
+
+  const ids=[...new Set((members||[]).map(member=>member.user_id))];
+
+  if(!ids.length){
+    container.textContent="Aucun membre pour le moment.";
+    return;
+  }
+
+  const {data:profiles,error:profileError}=await db
+    .from("jamais_trop_profiles")
+    .select("user_id,display_name,avatar_url,bio")
+    .in("user_id",ids);
+
+  if(profileError)throw profileError;
+
+  if(!profiles||profiles.length===0){
+    container.textContent="Les profils apparaîtront ici.";
+    return;
+  }
+
+  for(const profile of profiles){
+    const card=document.createElement("div");
+    card.className="member-profile";
+
+    if(profile.avatar_url){
+      const {data:imageData}=await db.storage
+        .from(AVATAR_BUCKET)
+        .createSignedUrl(profile.avatar_url,3600);
+
+      if(imageData?.signedUrl){
+        const avatar=document.createElement("img");
+        avatar.className="member-avatar";
+        avatar.src=imageData.signedUrl;
+        avatar.alt="";
+        card.appendChild(avatar);
+      }
+    }
+
+    const name=document.createElement("h3");
+    name.textContent=profile.display_name||"Membre";
+    card.appendChild(name);
+
+    if(profile.bio){
+      const bio=document.createElement("p");
+      bio.textContent=profile.bio;
+      card.appendChild(bio);
+    }
+
+    container.appendChild(card);
+  }
+}
+
+async function saveProfile(){
+  hideMessage("profileMessage");
+
+  const displayName=$("profileName").value.trim();
+  const bio=$("profileBio").value.trim();
+  const file=$("profilePhoto").files[0];
+
+  if(!displayName){
+    showMessage("profileMessage","Entre ton prénom ou pseudonyme.");
+    return;
+  }
+
+  let avatarUrl=null;
+
+  if(file){
+    if(file.size>5*1024*1024){
+      showMessage("profileMessage","La photo doit faire moins de 5 Mo.");
+      return;
+    }
+
+    const extension=(file.name.split(".").pop()||"jpg").toLowerCase();
+    const path=currentUser.id+"/"+crypto.randomUUID()+"."+extension;
+
+    showMessage("profileMessage","Envoi de la photo en cours...");
+
+    const {error:uploadError}=await db.storage
+      .from(AVATAR_BUCKET)
+      .upload(path,file,{upsert:true});
+
+    if(uploadError)throw uploadError;
+
+    avatarUrl=path;
+  }else{
+    const {data,error}=await db
+      .from("jamais_trop_profiles")
+      .select("avatar_url")
+      .eq("user_id",currentUser.id)
+      .maybeSingle();
+
+    if(error)throw error;
+
+    avatarUrl=data?.avatar_url||null;
+  }
+
+  const {error}=await db
+    .from("jamais_trop_profiles")
+    .upsert({
+      user_id:currentUser.id,
+      display_name:displayName,
+      bio:bio,
+      avatar_url:avatarUrl,
+      updated_at:new Date().toISOString()
+    });
+
+  if(error)throw error;
+
+  $("profilePhoto").value="";
+
+  showMessage("profileMessage","Profil enregistré !");
+
+  await loadProfile();
+  await loadMembersProfiles();
+}
+
+/* SOUVENIRS */
+
+async function loadApp(){
+  await loadInviteCode();
+  await loadProfile();
+  await loadMembersProfiles();
+  await loadMemories();
+  await loadMessages();
+  await listenForCalls();
+}
+
+async function loadInviteCode(){
+  const {data,error}=await db
+    .from("jamais_trop_spaces")
+    .select("invite_code")
+    .eq("id",currentSpace)
+    .limit(1)
+    .maybeSingle();
+
+  if(error)throw error;
+
+  $("inviteCode").textContent=data?.invite_code||"Code indisponible";
+}
+
+async function loadMemories(){
+  const {data,error}=await db
+    .from("jamais_trop_memories")
+    .select("*")
+    .eq("space_id",currentSpace)
+    .order("created_at",{ascending:false});
+
+  if(error)throw error;
+
+  memories=data||[];
+
+  renderMemories();
+  drawTree();
+}
+
+async function loadMessages(){
+  const {data,error}=await db
+    .from("jamais_trop_messages")
+    .select("*")
+    .eq("space_id",currentSpace)
+    .order("created_at",{ascending:true});
+
+  if(error)throw error;
+
+  const container=$("chatMessages");
+  container.innerHTML="";
+
+  if(!data || data.length===0){
+    container.innerHTML="<p class='small'>Aucun message pour le moment...</p>";
+    return;
+  }
+
+  data.forEach(message=>{
+    const item=document.createElement("div");
+    item.className="chat-message";
+
+    const author=document.createElement("strong");
+    author.textContent=message.display_name;
+
+    const content=document.createElement("p");
+    content.textContent=message.content;
+
+    const date=document.createElement("small");
+    date.textContent=new Date(message.created_at).toLocaleString("fr-FR");
+
+    item.append(author,content,date);
+    container.appendChild(item);
+  });
+
+  container.scrollTop=container.scrollHeight;
+}
+
+async function sendMessage(){
+  const input=$("chatInput");
+  const content=input.value.trim();
+
+  if(!content)return;
+
+  const {data:{user},error:userError}=await db.auth.getUser();
+  if(userError)throw userError;
+  if(!user)throw new Error("Utilisateur non connecté.");
+
+  const {data:profile,error:profileError}=await db
+    .from("jamais_trop_profiles")
+    .select("display_name")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+  if(profileError)throw profileError;
+
+  const {error}=await db
+    .from("jamais_trop_messages")
+    .insert({
+      space_id:currentSpace,
+      user_id:user.id,
+      display_name:profile?.display_name||"Membre",
+      content:content
+    });
+
+  if(error)throw error;
+
+  input.value="";
+  await loadMessages();
+}
+
+
+async function saveMemory(){
+  hideMessage("saveMessage");
+
+  const title=$("memoryTitle").value.trim();
+  const content=$("memoryContent").value.trim();
+  const date=$("memoryDate").value||null;
+  const type=$("memoryType").value;
+  const file=$("memoryPhoto").files[0];
+
+  if(!title){
+    showMessage("saveMessage","Ajoute un titre à ton souvenir.");
+    return;
+  }
+
+  showMessage("saveMessage","Enregistrement en cours...");
+
+  let photoUrl=null;
+
+  if(file){
+    if(file.size>8*1024*1024){
+      showMessage("saveMessage","La photo doit faire moins de 8 Mo.");
+      return;
+    }
+
+    const extension=(file.name.split(".").pop()||"jpg").toLowerCase();
+    const path=currentSpace+"/"+crypto.randomUUID()+"."+extension;
+
+    const {error:uploadError}=await db.storage
+      .from(BUCKET)
+      .upload(path,file,{cacheControl:"3600",upsert:false});
+
+    if(uploadError)throw uploadError;
+
+    const {data:signedData,error:signedError}=await db.storage
+      .from(BUCKET)
+      .createSignedUrl(path,60*60*24*365);
+
+    if(signedError)throw signedError;
+
+    photoUrl=signedData.signedUrl;
+  }
+
+  const {error}=await db
+    .from("jamais_trop_memories")
+    .insert({
+      user_id:currentUser.id,
+      space_id:currentSpace,
+      title,
+      content,
+      memory_date:date,
+      memory_type:type,
+      photo_url:photoUrl
+    });
+
+  if(error)throw error;
+
+  $("memoryTitle").value="";
+  $("memoryContent").value="";
+  $("memoryDate").value="";
+  $("memoryPhoto").value="";
+
+  showMessage("saveMessage","Votre souvenir a été ajouté !");
+
+  await loadMemories();
+}
+
+function renderMemories(){
+  const list=$("memoryList");
+  list.innerHTML="";
+
+  if(!memories.length){
+    const empty=document.createElement("p");
+    empty.className="small";
+    empty.textContent="Votre histoire commence ici...";
+    list.appendChild(empty);
+    return;
+  }
+
+  memories.forEach(memory=>{
+    const article=document.createElement("article");
+    article.className="memory";
+
+    const title=document.createElement("h3");
+    title.textContent=memory.title||"Sans titre";
+    article.appendChild(title);
+
+    const date=document.createElement("p");
+    date.className="small";
+    date.textContent=memory.memory_date||memory.memory_type||"";
+    article.appendChild(date);
+
+    if(memory.content){
+      const content=document.createElement("p");
+      content.textContent=memory.content;
+      article.appendChild(content);
+    }
+
+    if(memory.photo_url){
+      const img=document.createElement("img");
+      img.alt=memory.title||"Photo souvenir";
+      img.src=memory.photo_url;
+      img.addEventListener("click",()=>{
+        window.open(memory.photo_url,"_blank");
+      });
+      article.appendChild(img);
+    }
+
+    if(memory.user_id===currentUser.id){
+      const remove=document.createElement("button");
+      remove.className="secondary";
+      remove.textContent="Supprimer";
+      remove.addEventListener("click",()=>{
+        runButton(remove,()=>deleteMemory(memory));
+      });
+      article.appendChild(remove);
+    }
+
+    list.appendChild(article);
+  });
+}
+
+async function deleteMemory(memory){
+  if(!confirm("Supprimer ce souvenir ?"))return;
+
+  const {error}=await db
+    .from("jamais_trop_memories")
+    .delete()
+    .eq("id",memory.id);
+
+  if(error)throw error;
+
+  await loadMemories();
+}
+
+/* ARBRE ET SAISONS */
+
+const leafPositions=[
+  [150,35,-20],[133,43,20],[121,29,-35],[142,24,30],
+  [183,63,-20],[174,44,25],[199,43,-35],
+  [113,82,-25],[98,67,30],[118,61,-15],
+  [84,73,-25],[73,110,30],[90,105,-20],
+  [208,99,25],[225,82,-30],[210,77,20],
+  [212,49,-25],[195,77,30],
+  [88,125,-20],[107,149,25],[103,154,-35],
+  [84,145,20],[99,170,-20],
+  [218,139,25],[235,127,-30],[237,150,20],
+  [125,170,-30],[117,158,20],
+  [130,125,-20],[168,106,25],
+  [150,62,-20],[155,80,30],
+  [102,101,-30],[190,120,25],
+  [135,95,-25],[170,145,20],
+  [110,135,-30],[200,145,25],
+  [145,52,-20],[165,55,30],
+  [90,90,-20],[215,110,25],
+  [125,115,-30],[180,115,25],
+  [105,155,-20],[195,155,30],
+  [140,75,-25],[160,90,25],
+  [115,65,-30],[190,70,25],
+  [80,125,-25],[220,130,25],
+  [130,145,-20],[170,130,30],
+  [145,110,-25],[160,115,25],
+  [100,120,-20],[200,125,30],
+  [135,60,-25],[175,80,25],
+  [115,95,-20],[185,95,30],
+  [125,85,-25],[175,105,25],
+  [95,145,-20],[205,145,25],
+  [140,130,-25],[160,150,25],
+  [115,175,-20],[185,165,25]
+];
+
+function getSeason(){
+  const month=new Date().getMonth();
+
+  if(month>=2&&month<=4){
+    return {
+      name:"Printemps",emoji:"🌸",
+      description:"Les premières fleurs apparaissent, votre arbre se réveille.",
+      colors:["#91a982","#a5b995","#bac9a4","#7d9872"],
+      kind:"spring"
+    };
+  }
+
+  if(month>=5&&month<=7){
+    return {
+      name:"Été",emoji:"☀️",
+      description:"Votre arbre profite des beaux jours et déploie son feuillage.",
+      colors:["#718d62","#829c6d","#9daf7f","#607e55"],
+      kind:"summer"
+    };
+  }
+
+  if(month>=8&&month<=10){
+    return {
+      name:"Automne",emoji:"🍂",
+      description:"Les feuilles prennent doucement leurs couleurs d'automne.",
+      colors:["#a47b4e","#bd9561","#9b6949","#c2a16d","#7c8060"],
+      kind:"autumn"
+    };
+  }
+
+  return {
+    name:"Hiver",emoji:"❄️",
+    description:"L'arbre se repose. Ses branches gardent toute votre histoire.",
+    colors:["#71816a","#87947b","#9aa48d"],
+    kind:"winter"
+  };
+}
+
+function svgElement(parent,tag,attrs){
+  const element=document.createElementNS("http://www.w3.org/2000/svg",tag);
+
+  Object.keys(attrs).forEach(key=>{
+    element.setAttribute(key,attrs[key]);
+  });
+
+  parent.appendChild(element);
+  return element;
+}
+
+function drawFlowers(parent,count){
+  const positions=[
+    [121,29],[199,43],[73,110],[225,82],
+    [98,67],[174,44],[235,127],[90,105]
+  ];
+
+  const amount=Math.min(positions.length,Math.floor(count/10));
+
+  positions.slice(0,amount).forEach(pos=>{
+    const group=svgElement(parent,"g",{});
+
+    for(let i=0;i<5;i++){
+      const angle=Math.PI*2*i/5;
+      const x=pos[0]+Math.cos(angle)*4;
+      const y=pos[1]+Math.sin(angle)*4;
+
+      svgElement(group,"ellipse",{
+        cx:x,cy:y,rx:2.8,ry:4,
+        fill:"#fffefa",
+        transform:"rotate("+(i*72)+" "+x+" "+y+")"
+      });
+    }
+
+    svgElement(group,"circle",{
+      cx:pos[0],cy:pos[1],r:2,fill:"#d8bd79"
+    });
+  });
+}
+
+function drawTree(){
+  const leaves=$("leaves");
+  const decor=$("seasonDecor");
+  const growth=$("treeGrowth");
+
+  leaves.innerHTML="";
+  decor.innerHTML="";
+
+  const count=memories.length;
+  const season=getSeason();
+  const scale=0.48+Math.min(count/1000,1)*0.52;
+
+  growth.setAttribute(
+    "transform",
+    "translate(150 245) scale("+scale+") translate(-150 -245)"
+  );
+
+  let positions=leafPositions.slice(
+    0,
+   Math.min(leafPositions.length,Math.floor(count/12))
+  );
+
+  if(season.kind==="winter"){
+    positions=positions.filter((_,index)=>index%2===0);
+  }
+
+  positions.forEach((pos,index)=>{
+    svgElement(leaves,"ellipse",{
+      cx:pos[0],
+      cy:pos[1],
+      rx:season.kind==="autumn"?5:4.5,
+      ry:season.kind==="autumn"?7:8,
+      transform:"rotate("+pos[2]+" "+pos[0]+" "+pos[1]+")",
+      fill:season.colors[index%season.colors.length],
+      opacity:"0.95"
+    });
+  });
+
+  if(season.kind==="spring"){
+    drawFlowers(decor,count);
+  }
+
+  if(season.kind==="summer"&&count>=60){
+    const berries=[[104,144],[202,119],[133,52],[185,83]];
+
+    berries.slice(
+      0,
+     Math.min(berries.length,Math.floor(count/60))
+    ).forEach(pos=>{
+      svgElement(decor,"circle",{
+        cx:pos[0],cy:pos[1],r:2.5,fill:"#b87969"
+      });
+    });
+  }
+
+  $("seasonLabel").textContent=season.emoji+" "+season.name;
+  $("seasonDescription").textContent=season.description;
+  $("progressBar").style.width=Math.min(count/1000*100,100)+"%";
+  $("treeText").textContent=count+" souvenir(s) planté(s) · "+(count*0.0001).toFixed(4)+"% de croissance";
+}
+
+/* FIN DE SESSION ET INVITATION */
+
+async function logout(){
+  const {error}=await db.auth.signOut();
+
+  if(error)throw error;
+
+  currentUser=null;
+  currentSpace=null;
+  memories=[];
+
+  showScreen("auth");
+}
+
+async function copyCode(){
+  const code=$("inviteCode").textContent;
+
+  if(!code||code==="Code indisponible")return;
+
+  try{
+    await navigator.clipboard.writeText(code);
+    alert("Code copié !");
+  }catch(error){
+    alert("Voici votre code : "+code);
+  }
+}
+
+/* ÉVÉNEMENTS */
+
+function connectEvents(){
+
+  function listen(id,event,callback){
+    const element=$(id);
+
+    if(!element){
+      console.warn("Élément introuvable :",id);
+      return;
+    }
+
+    element.addEventListener(event,callback);
+  }
+
+  listen("newSpaceBtn","click",()=>{
+    runButton($("newSpaceBtn"),createSpace);
+  });
+
+  listen("leaveSpaceBtn","click",()=>{
+    runButton($("leaveSpaceBtn"),leaveSpace);
+  });
+
+  listen("spaceSelect","change",()=>{
+    runButton($("spaceSelect"),changeSpace);
+  });
+
+  listen("joinAnotherSpaceBtn","click",()=>{
+    $("joinAnotherSpacePanel").classList.toggle("hidden");
+  });
+
+  listen("confirmJoinAnotherSpaceBtn","click",()=>{
+    runButton($("confirmJoinAnotherSpaceBtn"),joinAnotherSpace);
+  });
+
+  listen("saveProfileBtn","click",()=>{
+    runButton($("saveProfileBtn"),saveProfile);
+  });
+
+  listen("loginBtn","click",()=>{
+    runButton($("loginBtn"),login);
+  });
+
+  listen("signupBtn","click",()=>{
+    runButton($("signupBtn"),signup);
+  });
+
+  listen("createBtn","click",()=>{
+    runButton($("createBtn"),createSpace);
+  });
+
+  listen("joinBtn","click",()=>{
+    runButton($("joinBtn"),joinSpace);
+  });
+
+  listen("saveBtn","click",()=>{
+    runButton($("saveBtn"),saveMemory);
+  });
+
+  listen("logoutBtn","click",()=>{
+    runButton($("logoutBtn"),logout);
+  });
+
+  listen("copyBtn","click",copyCode);
+  listen("audioCallBtn","click",()=>runButton($("audioCallBtn"),()=>startCall(false)));
+
+listen("videoCallBtn","click",()=>runButton($("videoCallBtn"),()=>startCall(true)));
+
+listen("answerCallBtn","click",()=>runButton($("answerCallBtn"),acceptCall));
+
+listen("rejectCallBtn","click",()=>runButton($("rejectCallBtn"),()=>endCall(true)));
+
+listen("muteCallBtn","click",toggleMute);
+
+listen("cameraCallBtn","click",toggleCamera);
+
+listen("hangupCallBtn","click",()=>runButton($("hangupCallBtn"),()=>endCall(true)));
+  listen("sendMessageBtn","click",()=>runButton($("sendMessageBtn"),sendMessage));
+  listen("homeNavBtn","click",()=>{
+    showAppPage("homePage");
+  });
+
+  listen("messagesNavBtn","click",()=>{
+    showAppPage("messagesPage");
+  });
+
+  listen("membersNavBtn","click",()=>{
+    showAppPage("membersPage");
+  });
+
+  listen("accountNavBtn","click",()=>{
+    showAppPage("accountPage");
+  });
+}
+/* DÉMARRAGE */
+
+async function start(){
+  try{
+    if(!window.supabase||!window.supabase.createClient){
+      throw new Error(
+        "Supabase ne s'est pas chargé. Vérifie ta connexion internet et relance l'aperçu."
+      );
+    }
+
+    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+    connectEvents();
+
+    const {data,error}=await db.auth.getSession();
+
+    if(error)throw error;
+
+    if(data.session){
+      await refreshApp();
+    }else{
+      showScreen("auth");
+    }
+
+  }catch(error){
+    console.error(error);
+    showMessage("status","Impossible de démarrer : "+errorText(error));
+  }
+}
+
+if(document.readyState==="loading"){
+  document.addEventListener("DOMContentLoaded",start);
+}else{
+  start();
+}
+
+})();
+</script>
+</body>
+</html>
